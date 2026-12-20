@@ -33,5 +33,15 @@ jobs:
             if ! netlify api getSite --data "{\"site_id\":\"$name.netlify.app\"}" >/dev/null 2>&1; then
               netlify api createSite --data "{\"body\":{\"name\":\"$name\"}}" >/dev/null
             fi
+            id=$(netlify api getSite --data "{\"site_id\":\"$name.netlify.app\"}" | jq -r .id)
+            # turn on form detection so contact forms work
+            netlify api updateSite --data "{\"site_id\":\"$id\",\"body\":{\"processing_settings\":{\"ignore_html_forms\":false}}}" >/dev/null || true
+            # email form submissions if the folder asks for it
+            if [ -f "$d/form-email.txt" ]; then
+              mail=$(tr -d ' \r\n' < "$d/form-email.txt")
+              if ! netlify api listHooksBySiteId --data "{\"site_id\":\"$id\"}" | jq -e '.[] | select(.type=="email")' >/dev/null 2>&1; then
+                netlify api createHookBySiteId --data "{\"site_id\":\"$id\",\"body\":{\"type\":\"email\",\"event\":\"submission_created\",\"data\":{\"email\":\"$mail\"}}}" >/dev/null || echo "hook failed"
+              fi
+            fi
             netlify deploy --prod --dir "$d" --site "$name.netlify.app" --message "$d $(git log -1 --format=%h)"
           done
