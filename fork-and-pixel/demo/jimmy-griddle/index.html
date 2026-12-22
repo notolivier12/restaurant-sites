@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Jimmy Griddle – Traditional café on Battersea Park Road</title>
+<meta name="description" content="Jimmy Griddle: a traditional, family-run café at 186 Battersea Park Road, London SW11. Fry-ups, omelettes, grills, sandwiches and crispy chips. Open Monday to Saturday from 6am.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c8351f; --red-dark:#9e2614; --yolk:#f6b625; --cream:#fff6e6; --toast:#f2dcb3;
+  --brown:#2b1a12; --ink:#3a2a20; --muted:#7a6656; --white:#fff;
+  --radius:20px; --shadow:0 12px 30px rgba(43,26,18,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Archivo Black',Impact,sans-serif;color:var(--brown);line-height:1.05;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* Demo badge */
+.demo{position:fixed;top:12px;right:12px;z-index:60;background:var(--brown);color:var(--yolk);font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;box-shadow:var(--shadow)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:rgba(255,246,230,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(43,26,18,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px;padding-right:96px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 50% 50%,var(--yolk) 0 38%,var(--white) 39% 100%);box-shadow:inset 0 0 0 3px var(--brown)}
+.logo-text{font-family:'Archivo Black',sans-serif;font-size:19px;color:var(--brown)}
+.nav-links{display:flex;gap:26px;font-weight:500;font-size:15px}
+.nav-links a{text-decoration:none;opacity:.8}
+.nav-links a:hover{opacity:1;color:var(--red)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-radius:999px;padding:15px 24px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:var(--white);box-shadow:0 10px 22px rgba(200,53,31,.32)}
+.btn-red:hover{background:var(--red-dark)}
+.btn-ghost{background:var(--white);color:var(--brown);box-shadow:inset 0 0 0 2px var(--brown)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:
+  linear-gradient(90deg,rgba(200,53,31,.09) 50%,transparent 50%) 0 0/44px 44px,
+  linear-gradient(rgba(200,53,31,.09) 50%,transparent 50%) 0 0/44px 44px,
+  var(--cream);padding:72px 0 80px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.kicker{display:inline-block;background:var(--yolk);color:var(--brown);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(46px,8vw,92px);margin-bottom:18px}
+.hero h1 span{color:var(--red)}
+.hero h1 .nb{white-space:nowrap;font-weight:inherit}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);max-width:520px;margin-bottom:30px;color:var(--ink)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+.plate{position:relative;aspect-ratio:1;max-width:400px;margin-left:auto;width:100%}
+.plate .rim{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,#fff 0 58%,#f4ece0 59% 66%,#fff 67% 100%);box-shadow:0 30px 60px rgba(43,26,18,.18)}
+.egg{position:absolute;border-radius:50% 46% 52% 48%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.06)}
+.egg::after{content:"";position:absolute;width:42%;height:42%;left:29%;top:27%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd65c,var(--yolk) 55%,#e39a0b);box-shadow:0 3px 6px rgba(227,154,11,.4)}
+.egg.e1{width:34%;height:30%;left:18%;top:20%}
+.egg.e2{width:30%;height:28%;left:48%;top:16%;transform:rotate(18deg)}
+.sausage{position:absolute;height:9%;border-radius:999px;background:linear-gradient(#a8522c,#7a3417);box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.sausage.s1{width:40%;left:18%;top:58%;transform:rotate(-12deg)}
+.sausage.s2{width:38%;left:24%;top:69%;transform:rotate(-8deg)}
+.beans{position:absolute;width:26%;height:24%;right:16%;top:52%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#e0612e 0 10%,transparent 11%) 0 0/16px 16px,#c8451d}
+.chips{position:absolute;right:20%;top:34%;width:20%;height:14%}
+.chips i{position:absolute;width:22%;height:100%;border-radius:4px;background:linear-gradient(#f9d16d,#e8a93a)}
+.chips i:nth-child(1){left:0;transform:rotate(-14deg)}
+.chips i:nth-child(2){left:28%;transform:rotate(6deg)}
+.chips i:nth-child(3){left:56%;transform:rotate(-4deg)}
+.chips i:nth-child(4){left:80%;transform:rotate(14deg)}
+.mug{position:absolute;right:-6%;bottom:-2%;width:30%;aspect-ratio:1;border-radius:18% 18% 30% 30%;background:linear-gradient(var(--red),var(--red-dark));box-shadow:var(--shadow)}
+.mug::before{content:"";position:absolute;right:-24%;top:24%;width:36%;height:42%;border:7px solid var(--red-dark);border-left:none;border-radius:0 50% 50% 0}
+.mug::after{content:"";position:absolute;left:10%;right:10%;top:7%;height:16%;border-radius:50%;background:#8b5a3c}
+.steam{position:absolute;right:6%;bottom:30%;width:6%;height:14%;border-radius:999px;background:rgba(43,26,18,.12);animation:steam 3s ease-in-out infinite}
+.steam.t2{right:14%;animation-delay:1.2s}
+@keyframes steam{0%{transform:translateY(10px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-24px) scaleY(1.1);opacity:0}}
+
+/* Strip */
+.strip{background:var(--brown);color:var(--cream)}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:20px 22px;font-weight:700}
+.strip span{display:flex;align-items:center;gap:10px}
+.strip b{color:var(--yolk)}
+
+/* Sections */
+section{padding:84px 0}
+.sec-head{max-width:620px;margin-bottom:40px}
+.sec-head .tag{color:var(--red);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.sec-head h2{font-size:clamp(34px,5vw,52px);margin:8px 0 12px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* Menu */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(43,26,18,.16)}
+.card::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--accent,var(--red))}
+.card .ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--toast);margin-bottom:16px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{list-style:none;margin-top:12px}
+.card li{padding:7px 0;border-top:1px dashed rgba(43,26,18,.15);font-weight:500}
+.card li:first-child{border-top:none}
+.menu-note{margin-top:22px;font-size:14px;color:var(--muted)}
+
+/* Why */
+.why{background:var(--red);color:var(--cream);position:relative;overflow:hidden}
+.why .wrap{position:relative;z-index:1}
+.why::after{content:"";position:absolute;z-index:0;right:-120px;top:-120px;width:360px;height:360px;border-radius:50%;background:rgba(246,182,37,.18)}
+.why .sec-head h2,.why .sec-head .tag{color:var(--cream)}
+.why .sec-head p{color:rgba(255,246,230,.85)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;z-index:1}
+.why-item{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:24px}
+.why-item b{display:block;font-family:'Archivo Black',sans-serif;font-size:20px;margin-bottom:6px;color:var(--white)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px;position:relative;z-index:1}
+.review{background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:24px}
+.stars{color:var(--yolk);letter-spacing:2px;font-size:18px;margin-bottom:8px}
+.review p{font-weight:500}
+.review small{display:block;margin-top:10px;color:var(--muted)}
+
+/* Visit */
+.visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}
+.hours{background:var(--white);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.hours h3{font-size:24px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(43,26,18,.08);font-weight:500}
+.row:last-of-type{border-bottom:none}
+.row.closed span:last-child{color:var(--muted)}
+.today{background:var(--toast);border-radius:12px;padding:12px 10px;margin:0 -10px}
+.addr{margin-top:22px;padding-top:20px;border-top:2px dashed rgba(43,26,18,.12)}
+.addr p{margin-bottom:6px}
+.addr .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:380px;background:var(--toast)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+/* Footer */
+footer{background:var(--brown);color:rgba(255,246,230,.8);padding:40px 0 110px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer strong{color:var(--yolk);font-family:'Archivo Black',sans-serif;font-size:18px;display:block;margin-bottom:6px}
+footer a{color:var(--yolk)}
+
+/* Mobile call bar */
+.callbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;gap:10px}
+.callbar a{flex:1;justify-content:center;padding:16px 10px}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .plate{max-width:300px;margin:10px auto 0}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .reviews{grid-template-columns:1fr}
+  .visit-grid{grid-template-columns:1fr}
+  .nav-links{display:none}
+}
+@media (max-width:600px){
+  .nav{padding-right:90px}
+  .hero{padding:48px 0 60px}
+  .menu-grid,.why-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .strip .wrap{flex-direction:column;gap:8px}
+  .callbar{display:flex}
+  .hero-ctas .btn-ghost{display:none}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.steam{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="demo">Demo</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Jimmy Griddle home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span class="logo-text">Jimmy Griddle</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#why">Why us</a>
+      <a href="#visit">Visit</a>
+      <a href="tel:+442077207841">020 7720 7841</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="kicker">Battersea Park Road · SW11</span>
+        <h1>Proper <b class="nb">fry-ups.</b><br><span>Proper café.</span></h1>
+        <p class="lead">A traditional, family-run London café serving hearty English breakfasts, omelettes, grills, sandwiches and hot, crispy chips. Friendly faces, fair prices, open from 6am.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-red" href="tel:+442077207841">📞 Call 020 7720 7841</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <div class="plate reveal" aria-hidden="true">
+        <div class="rim"></div>
+        <div class="egg e1"></div><div class="egg e2"></div>
+        <div class="sausage s1"></div><div class="sausage s2"></div>
+        <div class="beans"></div>
+        <div class="chips"><i></i><i></i><i></i><i></i></div>
+        <div class="steam"></div><div class="steam t2"></div>
+        <div class="mug"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <span>⭐ <b>4.6</b> from 189 Google reviews</span>
+      <span>🕕 Open <b>6am–4pm</b>, Monday to Saturday</span>
+      <span>🍽️ Eat in · Takeaway · Delivery</span>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">On the menu</span>
+        <h2>Cooked fresh, all day</h2>
+        <p>Breakfast, lunch and everything in between, the way a proper London caff should do it.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="card reveal">
+          <div class="ico">🍳</div>
+          <h3>Breakfasts</h3>
+          <p>The classic fry-up, done right.</p>
+          <ul><li>Full English breakfast</li><li>Breakfast sets</li><li>Extra chips with your breakfast</li></ul>
+        </article>
+        <article class="card reveal" style="--accent:var(--yolk)">
+          <div class="ico">🥚</div>
+          <h3>Omelettes</h3>
+          <p>Fluffy, filling and made to order.</p>
+          <ul><li>Omelettes your way</li><li>Vegetarian options</li></ul>
+        </article>
+        <article class="card reveal" style="--accent:var(--brown)">
+          <div class="ico">🔥</div>
+          <h3>Grills</h3>
+          <p>Hot plates for a proper lunch.</p>
+          <ul><li>Grills</li><li>Special of the day</li></ul>
+        </article>
+        <article class="card reveal" style="--accent:var(--yolk)">
+          <div class="ico">🥪</div>
+          <h3>Sandwiches</h3>
+          <p>Made fresh, to eat in or take away.</p>
+          <ul><li>Sandwiches</li><li>Takeaway lunches</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🍟</div>
+          <h3>Chips</h3>
+          <p>Hot, fresh and properly crispy: what our regulars rave about.</p>
+          <ul><li>Fresh crispy chips</li></ul>
+        </article>
+        <article class="card reveal" style="--accent:var(--brown)">
+          <div class="ico">☕</div>
+          <h3>Hot drinks & sweets</h3>
+          <p>A good cuppa and something sweet.</p>
+          <ul><li>Tea & coffee</li><li>Desserts</li></ul>
+        </article>
+      </div>
+      <p class="menu-note reveal">This is a demo: the full menu, photos and prices go here.</p>
+    </div>
+  </section>
+
+  <section id="why" class="why">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">Why locals love it</span>
+        <h2>An old-school café, done properly</h2>
+        <p>Clean, simple and welcoming, for builders, families, early birds and everyone in between.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item reveal"><b>Family-run</b>Friendly faces who look after you.</div>
+        <div class="why-item reveal"><b>Fair prices</b>Big plates that are great value.</div>
+        <div class="why-item reveal"><b>Early start</b>Open from 6am, Monday to Saturday.</div>
+        <div class="why-item reveal"><b>Your way</b>Eat in, take away, or get it delivered.</div>
+      </div>
+      <div class="reviews">
+        <div class="review reveal"><div class="stars">★★★★★</div><p>A very authentic English breakfast spot, with friendly staff.</p><small>Google review</small></div>
+        <div class="review reveal"><div class="stars">★★★★★</div><p>Traditional old-school café: good food, friendly staff, decent prices.</p><small>Google review</small></div>
+        <div class="review reveal"><div class="stars">★★★★★</div><p>Fresh food and great value for money.</p><small>Google review</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">Come and see us</span>
+        <h2>Find Jimmy Griddle</h2>
+        <p>On Battersea Park Road, a short walk from Queenstown Road station.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="hours reveal">
+          <h3>Opening hours</h3>
+          <div class="row" data-day="1"><span>Monday</span><span>6am – 4pm</span></div>
+          <div class="row" data-day="2"><span>Tuesday</span><span>6am – 4pm</span></div>
+          <div class="row" data-day="3"><span>Wednesday</span><span>6am – 4pm</span></div>
+          <div class="row" data-day="4"><span>Thursday</span><span>6am – 4pm</span></div>
+          <div class="row" data-day="5"><span>Friday</span><span>6am – 4pm</span></div>
+          <div class="row" data-day="6"><span>Saturday</span><span>6am – 4pm</span></div>
+          <div class="row closed" data-day="0"><span>Sunday</span><span>Closed</span></div>
+          <div class="addr">
+            <p><strong>186 Battersea Park Road</strong><br>London SW11 4ND</p>
+            <p>📞 <a href="tel:+442077207841">020 7720 7841</a></p>
+            <div class="btns">
+              <a class="btn btn-red" href="tel:+442077207841">Call us</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Jimmy+Griddle+186+Battersea+Park+Road+London+SW11+4ND" target="_blank" rel="noopener">Directions</a>
+            </div>
+          </div>
+        </div>
+        <div class="map reveal">
+          <iframe title="Map: Jimmy Griddle, 186 Battersea Park Road" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=186+Battersea+Park+Road,+London+SW11+4ND&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Jimmy Griddle</strong>186 Battersea Park Road, London SW11 4ND · 020 7720 7841</div>
+    <div>Demo website made by <a href="https://fork-and-pixel.netlify.app" target="_blank" rel="noopener">Fork & Pixel</a></div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-red" href="tel:+442077207841">📞 Call now</a>
+  <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Jimmy+Griddle+186+Battersea+Park+Road+London+SW11+4ND" target="_blank" rel="noopener">📍 Directions</a>
+</div>
+
+<script>
+(function(){
+  var d=new Date().getDay();
+  var r=document.querySelector('.row[data-day="'+d+'"]');
+  if(r) r.classList.add('today');
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>

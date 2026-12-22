@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café La Tulipe · French-inspired café in Fulham</title>
+<meta name="description" content="Café La Tulipe: a French-inspired neighbourhood café on Farm Lane, near Fulham Broadway. Good coffee, fresh pastries, brunch and a relaxed pace.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf5ee; --paper:#fffaf4; --ink:#1d2a24; --green:#1f3d33; --green2:#2e5546;
+  --tulip:#e46a83; --tulip2:#f4a7b5; --blush:#fbe1e6; --gold:#c9a35b; --muted:#5c6b63;
+  --radius:22px; --shadow:0 18px 40px -22px rgba(31,61,51,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+/* demo badge */
+.demo{position:fixed;top:78px;right:14px;z-index:60;background:var(--ink);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 11px;border-radius:999px;box-shadow:var(--shadow)}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(251,245,238,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(31,61,51,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Playfair Display",serif;font-weight:700;font-size:20px;color:var(--green)}
+.logo .mark{width:30px;height:30px}
+.links{display:flex;gap:26px;font-size:14px;font-weight:600}
+.links a{text-decoration:none;color:var(--muted);transition:color .2s}
+.links a:hover{color:var(--tulip)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:13px 22px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-tulip{background:var(--tulip);color:#fff;box-shadow:0 12px 26px -12px rgba(228,106,131,.8)}
+.btn-tulip:hover{background:#d65873}
+.btn-ghost{background:transparent;color:var(--green);border:1.5px solid rgba(31,61,51,.25)}
+.btn-ghost:hover{border-color:var(--green)}
+.btn-sm{padding:9px 16px;font-size:14px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:72px 0 86px}
+.hero::before{content:"";position:absolute;inset:auto -120px -160px auto;width:460px;height:460px;border-radius:50%;background:radial-gradient(circle at 30% 30%,var(--blush),rgba(251,225,230,0) 70%)}
+.hero::after{content:"";position:absolute;left:-140px;top:-120px;width:380px;height:380px;border-radius:50%;background:radial-gradient(circle,rgba(46,85,70,.10),rgba(46,85,70,0) 70%)}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.kicker{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:26px;color:var(--tulip)}
+h1{font-family:"Playfair Display",serif;font-size:clamp(44px,7.5vw,82px);line-height:1.02;color:var(--green);letter-spacing:-.01em;margin:6px 0 18px}
+.lead{font-size:18px;color:var(--muted);max-width:30em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 30px}
+.chip{background:var(--paper);border:1px solid rgba(31,61,51,.10);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600;color:var(--green2)}
+.chip b{color:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* tulip illustration (pure CSS) */
+.art{position:relative;height:420px;display:grid;place-items:center}
+.plate{position:absolute;width:330px;height:330px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff, #f3e7da 70%);box-shadow:var(--shadow),inset 0 0 0 14px rgba(255,255,255,.7)}
+.tulip{position:relative;width:170px;height:300px;animation:sway 6s ease-in-out infinite;transform-origin:50% 100%}
+.stem{position:absolute;left:50%;bottom:0;width:8px;height:170px;margin-left:-4px;border-radius:8px;background:linear-gradient(var(--green2),var(--green))}
+.leaf{position:absolute;bottom:40px;width:70px;height:120px;background:linear-gradient(160deg,#3f7a62,var(--green));border-radius:0 100% 0 100%}
+.leaf.l{left:14px;transform:rotate(-18deg)}
+.leaf.r{right:14px;transform:scaleX(-1) rotate(-18deg)}
+.bloom{position:absolute;left:50%;top:18px;width:120px;height:130px;margin-left:-60px}
+.petal{position:absolute;bottom:0;width:62px;height:118px;border-radius:50% 50% 46% 46%/62% 62% 38% 38%;background:linear-gradient(180deg,var(--tulip2),var(--tulip))}
+.petal.a{left:4px;transform:rotate(-14deg)}
+.petal.b{right:4px;transform:rotate(14deg)}
+.petal.c{left:29px;width:62px;height:128px;background:linear-gradient(180deg,#f7bcc7,#e8768e);z-index:2}
+.steam{position:absolute;top:30px;right:40px;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:22px;color:var(--green2);background:var(--paper);padding:8px 14px;border-radius:14px;box-shadow:var(--shadow);transform:rotate(4deg)}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+
+/* sections */
+section{padding:84px 0}
+.eyebrow{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:24px;color:var(--tulip)}
+h2{font-family:"Playfair Display",serif;font-size:clamp(32px,4.6vw,46px);line-height:1.1;color:var(--green);margin:2px 0 14px}
+.sub{color:var(--muted);max-width:36em;font-size:17px}
+
+.about{background:var(--paper)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.quote{position:relative;background:var(--green);color:#f5efe6;border-radius:var(--radius);padding:38px 34px;box-shadow:var(--shadow)}
+.quote::before{content:"“";position:absolute;top:-24px;left:24px;font-family:"Playfair Display",serif;font-size:110px;line-height:1;color:var(--tulip2)}
+.quote p{font-family:"Cormorant Garamond",serif;font-size:25px;line-height:1.35}
+.quote span{display:block;margin-top:14px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#bcd0c6}
+.points{list-style:none;margin-top:24px;display:grid;gap:14px}
+.points li{display:flex;gap:12px;align-items:flex-start}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blush);display:grid;place-items:center;color:var(--tulip);font-weight:800;font-size:14px;margin-top:1px}
+
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.card{background:var(--paper);border:1px solid rgba(31,61,51,.08);border-radius:var(--radius);padding:26px 22px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:16px}
+.i1{background:#efe3d4}.i2{background:var(--blush)}.i3{background:#e1ece6}.i4{background:#f4ead0}
+.card h3{font-family:"Playfair Display",serif;font-size:21px;color:var(--green);line-height:1.2}
+.card .fr{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--tulip);font-size:18px;margin-bottom:10px}
+.card ul{list-style:none;display:grid;gap:7px;font-size:15px;color:#3c4a43}
+.card li::before{content:"·";color:var(--tulip);font-weight:800;margin-right:8px}
+.note{margin-top:18px;font-size:14px;color:var(--muted)}
+
+.visit{background:linear-gradient(180deg,var(--cream),#f6ece2)}
+.visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;margin-top:34px}
+.panel{background:var(--paper);border-radius:var(--radius);padding:30px;border:1px solid rgba(31,61,51,.08)}
+.panel h3{font-family:"Playfair Display",serif;font-size:22px;color:var(--green);margin-bottom:14px}
+.hours{width:100%;border-collapse:collapse;font-size:15.5px}
+.hours td{padding:11px 0;border-bottom:1px dashed rgba(31,61,51,.15)}
+.hours td:last-child{text-align:right;font-weight:600;color:var(--green2)}
+.hours tr.today td{color:var(--tulip)}
+.small{font-size:13.5px;color:var(--muted);margin-top:14px}
+.addr{font-size:17px;font-weight:600;margin-bottom:4px}
+.map{border-radius:var(--radius);overflow:hidden;min-height:360px;box-shadow:var(--shadow);background:#e8e0d6}
+.map iframe{width:100%;height:100%;min-height:360px;border:0;display:block}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+.insta{padding:70px 0}
+.insta-box{position:relative;overflow:hidden;border-radius:28px;padding:48px 34px;text-align:center;color:#fff;background:linear-gradient(135deg,var(--tulip) 0%,#c95575 45%,var(--green) 100%)}
+.insta-box::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;right:-80px;top:-90px;background:rgba(255,255,255,.12)}
+.insta-box h2{color:#fff}
+.insta-box p{opacity:.9;max-width:30em;margin:0 auto 24px}
+.btn-white{background:#fff;color:var(--green)}
+
+footer{padding:40px 0 110px;text-align:center;color:var(--muted);font-size:14px}
+footer .logo{justify-content:center;margin-bottom:8px}
+
+/* mobile sticky bar */
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:55;display:none;gap:10px;padding:10px;border-radius:20px;background:rgba(29,42,36,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 18px 40px -18px rgba(0,0,0,.5)}
+.bar .btn{flex:1;padding:13px 10px}
+.bar .btn-ghost{color:#fff;border-color:rgba(255,255,255,.35)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.tulip{animation:none}}
+
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:760px){
+  .links{display:none}
+  .hero{padding:44px 0 56px}
+  .hero-grid,.about-grid,.visit-grid{grid-template-columns:1fr}
+  .art{height:250px;margin-top:6px}
+  .plate{width:220px;height:220px}
+  .tulip{transform:scale(.62);animation:none}
+  .steam{right:18px;top:4px;font-size:19px}
+  section{padding:64px 0}
+  .bar{display:flex}
+  .demo{top:74px}
+}
+@media (max-width:480px){
+  .cards{grid-template-columns:1fr}
+  .cta{flex-direction:column}
+  .cta .btn{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="demo">Demo</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30V17" stroke="#1f3d33" stroke-width="2.4" stroke-linecap="round"/><path d="M16 18c-5 0-8-4-8-10l4 3 4-6 4 6 4-3c0 6-3 10-8 10z" fill="#e46a83"/></svg>
+      Café La Tulipe
+    </a>
+    <nav class="links">
+      <a href="#cafe">Le café</a>
+      <a href="#carte">La carte</a>
+      <a href="#visit">Hours &amp; map</a>
+    </nav>
+    <a class="btn btn-tulip btn-sm" href="tel:+447438517420">Call</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <div class="kicker">Bienvenue</div>
+        <h1>Café La Tulipe</h1>
+        <p class="lead">A little French corner of Fulham, just off Fulham Broadway. Good coffee, fresh pastries and an unhurried brunch, served with a smile.</p>
+        <div class="chips">
+          <span class="chip"><b>★ 4.9</b> on Google</span>
+          <span class="chip">French-speaking team</span>
+          <span class="chip">Vegan pastries</span>
+        </div>
+        <div class="cta">
+          <a class="btn btn-tulip" href="tel:+447438517420">Call 07438 517420</a>
+          <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=6+Farm+Lane+London+SW6+1PP" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="art reveal" aria-hidden="true">
+        <div class="plate"></div>
+        <div class="tulip">
+          <div class="leaf l"></div><div class="leaf r"></div>
+          <div class="stem"></div>
+          <div class="bloom"><div class="petal a"></div><div class="petal b"></div><div class="petal c"></div></div>
+        </div>
+        <div class="steam">un café ?</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="cafe">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="eyebrow">Notre café</div>
+        <h2>Good coffee, fresh pastries, no rush</h2>
+        <p class="sub">A cosy, French-inspired neighbourhood café on Farm Lane. Come for a quick espresso on the way to the tube, or settle in for a slow weekend brunch by the window.</p>
+        <ul class="points">
+          <li><span class="dot">✓</span><span>Fresh pastries every morning, including vegan croissants and vegan cake</span></li>
+          <li><span class="dot">✓</span><span>A friendly, French-speaking team who know their regulars</span></li>
+          <li><span class="dot">✓</span><span>Excellent coffee, served on lovely crockery</span></li>
+        </ul>
+      </div>
+      <div class="quote reveal">
+        <p>Friendly, welcoming and attentive staff, and excellent coffee.</p>
+        <span>What guests say</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="carte">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">La carte</div>
+        <h2>Something for every time of day</h2>
+        <p class="sub">A taste of what's on the counter. The full menu, with prices, goes here.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon i1">☕</div>
+          <div class="fr">Café &amp; thé</div>
+          <h3>Coffee &amp; tea</h3>
+          <ul><li>Espresso &amp; flat white</li><li>Cappuccino &amp; latte</li><li>A selection of teas</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon i2">🥐</div>
+          <div class="fr">Viennoiseries</div>
+          <h3>Pastries &amp; cakes</h3>
+          <ul><li>Fresh croissants</li><li>Vegan croissants</li><li>Cakes, including vegan cake</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon i3">🍳</div>
+          <div class="fr">Petit-déjeuner</div>
+          <h3>Breakfast &amp; brunch</h3>
+          <ul><li>Avocado toast with poached egg</li><li>French toast</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="icon i4">🥪</div>
+          <div class="fr">Déjeuner</div>
+          <h3>Lunch</h3>
+          <ul><li>Toasted paninis</li><li>Something sweet to finish</li></ul>
+        </article>
+      </div>
+      <p class="note reveal">Eat in or take away.</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow">Nous trouver</div>
+        <h2>Hours &amp; how to find us</h2>
+      </div>
+      <div class="visit-grid">
+        <div class="panel reveal">
+          <h3>Opening hours</h3>
+          <table class="hours" id="hours">
+            <tr data-d="1"><td>Monday</td><td>See Instagram</td></tr>
+            <tr data-d="2"><td>Tuesday</td><td>7am – 4pm</td></tr>
+            <tr data-d="3"><td>Wednesday</td><td>7am – 4pm</td></tr>
+            <tr data-d="4"><td>Thursday</td><td>7am – 4pm</td></tr>
+            <tr data-d="5"><td>Friday</td><td>7am – 5pm</td></tr>
+            <tr data-d="6"><td>Saturday</td><td>8am – 5pm</td></tr>
+            <tr data-d="0"><td>Sunday</td><td>8am – 5pm</td></tr>
+          </table>
+          <p class="small">Holiday hours may change. Closed 24 and 25 December.</p>
+          <h3 style="margin-top:26px">Address</h3>
+          <p class="addr">6 Farm Lane, London SW6 1PP</p>
+          <p class="small" style="margin-top:0">A few minutes' walk from Fulham Broadway station.</p>
+          <div class="row">
+            <a class="btn btn-tulip btn-sm" href="tel:+447438517420">Call us</a>
+            <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/dir/?api=1&amp;destination=6+Farm+Lane+London+SW6+1PP" target="_blank" rel="noopener">Directions</a>
+          </div>
+        </div>
+        <div class="map reveal">
+          <iframe title="Map of Café La Tulipe, 6 Farm Lane, London SW6 1PP" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=6+Farm+Lane,+London+SW6+1PP&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="insta">
+    <div class="wrap">
+      <div class="insta-box reveal">
+        <div class="eyebrow" style="color:#ffe3ea">Suivez-nous</div>
+        <h2>Today's bakes, on Instagram</h2>
+        <p>See what's fresh on the counter and any change to our hours.</p>
+        <a class="btn btn-white" href="https://www.instagram.com/la_tulipe_fulham/" target="_blank" rel="noopener">@la_tulipe_fulham</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <a class="logo" href="#top">Café La Tulipe</a>
+  <p>6 Farm Lane, London SW6 1PP · <a href="tel:+447438517420">07438 517420</a></p>
+  <p style="margin-top:10px;font-size:12.5px">Demo website made by <a href="https://fork-and-pixel.netlify.app" target="_blank" rel="noopener">Fork &amp; Pixel</a></p>
+</footer>
+
+<div class="bar">
+  <a class="btn btn-tulip" href="tel:+447438517420">Call</a>
+  <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=6+Farm+Lane+London+SW6+1PP" target="_blank" rel="noopener">Directions</a>
+</div>
+
+<script>
+  var io='IntersectionObserver' in window ? new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12}) : null;
+  document.querySelectorAll('.reveal').forEach(function(el){ io ? io.observe(el) : el.classList.add('in'); });
+  var d=new Date().getDay(), r=document.querySelector('#hours tr[data-d="'+d+'"]'); if(r) r.classList.add('today');
+</script>
+</body>
+</html>
