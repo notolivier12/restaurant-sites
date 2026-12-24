@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Tommy's Tuck Inn – Traditional café on Forest Road, Walthamstow</title>
+<meta name="description" content="Tommy's Tuck Inn: a traditional Walthamstow café with a modern twist at 422 Forest Road, London E17. Big breakfasts made to order, homemade sausages, bacon rolls, smoothies and fresh orange juice. Open Monday to Saturday from 6:30am.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#1f4d3a; --green-dark:#143527; --mustard:#e7a72a; --tomato:#d6452b;
+  --cream:#fbf4e4; --paper:#fffaf0; --ink:#1d2a24; --muted:#5f6b63; --white:#fff;
+  --radius:18px; --shadow:0 12px 30px rgba(20,53,39,.13);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Work Sans',system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Alfa Slab One',Rockwell,Georgia,serif;font-weight:400;color:var(--green-dark);line-height:1.05}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+
+.demo{position:fixed;top:12px;right:12px;z-index:60;background:var(--tomato);color:var(--white);font:700 12px/1 'Work Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 12px;border-radius:999px;box-shadow:var(--shadow)}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:var(--green);color:var(--cream)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;padding-right:96px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:var(--mustard);display:grid;place-items:center;font-family:'Alfa Slab One',serif;font-size:20px;color:var(--green-dark);box-shadow:0 0 0 3px var(--cream)}
+.logo-text{font-family:'Alfa Slab One',serif;font-size:19px;color:var(--cream);letter-spacing:.01em}
+.nav-links{display:flex;gap:26px;font-weight:500;font-size:15px}
+.nav-links a{text-decoration:none;opacity:.85}
+.nav-links a:hover{opacity:1;color:var(--mustard)}
+
+/* Awning */
+.awning{height:34px;background:repeating-linear-gradient(90deg,var(--green) 0 40px,var(--cream) 40px 80px);
+  -webkit-mask:radial-gradient(circle at 20px 0,#000 20px,transparent 21px) 0 0/40px 34px repeat-x,linear-gradient(#000,#000) 0 0/100% 14px no-repeat;
+          mask:radial-gradient(circle at 20px 0,#000 20px,transparent 21px) 0 0/40px 34px repeat-x,linear-gradient(#000,#000) 0 0/100% 14px no-repeat;
+  position:relative;z-index:2;margin-bottom:-34px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none;border-radius:999px;padding:15px 24px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-green{background:var(--green);color:var(--cream);box-shadow:0 10px 22px rgba(31,77,58,.3)}
+.btn-green:hover{background:var(--green-dark)}
+.btn-ghost{background:var(--paper);color:var(--green-dark);box-shadow:inset 0 0 0 2px var(--green-dark)}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 85% 30%,rgba(231,167,42,.22),transparent 45%),var(--cream);padding:96px 0 84px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.kicker{display:inline-block;background:var(--green);color:var(--cream);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:7px 14px;border-radius:999px;margin-bottom:20px}
+.hero h1{font-size:clamp(44px,7.4vw,86px);margin-bottom:18px}
+.hero h1 span{color:var(--tomato)}
+.hero p.lead{font-size:clamp(17px,2.2vw,20px);max-width:540px;margin-bottom:30px}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Hero art: bacon roll, tea, OJ */
+.art{position:relative;aspect-ratio:1;max-width:410px;width:100%;margin-left:auto}
+.art .disc{position:absolute;inset:6%;border-radius:50%;background:var(--mustard);box-shadow:inset 0 0 0 10px rgba(255,255,255,.35)}
+.roll{position:absolute;left:14%;top:30%;width:58%;height:42%}
+.bun-top{position:absolute;left:0;right:0;top:0;height:52%;border-radius:50% 50% 18% 18%/80% 80% 20% 20%;background:radial-gradient(circle at 35% 30%,#f1c27a,#d58f3c 70%);box-shadow:inset 0 -6px 0 rgba(0,0,0,.06)}
+.bun-top i{position:absolute;width:6%;height:9%;border-radius:50%;background:#fbe7c2;opacity:.9}
+.bun-top i:nth-child(1){left:28%;top:24%;transform:rotate(-20deg)}
+.bun-top i:nth-child(2){left:46%;top:16%}
+.bun-top i:nth-child(3){left:62%;top:26%;transform:rotate(25deg)}
+.bacon{position:absolute;left:-4%;right:-4%;top:46%;height:20%;border-radius:10px;
+  background:repeating-linear-gradient(90deg,#c9483a 0 12px,#e7877a 12px 18px,#b23a2e 18px 30px);
+  clip-path:polygon(0 30%,6% 0,14% 30%,22% 0,30% 30%,38% 0,46% 30%,54% 0,62% 30%,70% 0,78% 30%,86% 0,94% 30%,100% 0,100% 80%,94% 100%,86% 75%,78% 100%,70% 75%,62% 100%,54% 75%,46% 100%,38% 75%,30% 100%,22% 75%,14% 100%,6% 75%,0 100%)}
+.bun-bot{position:absolute;left:2%;right:2%;bottom:0;height:34%;border-radius:12% 12% 40% 40%/20% 20% 60% 60%;background:linear-gradient(#e3a65a,#c9843a)}
+.mug{position:absolute;right:6%;bottom:12%;width:26%;aspect-ratio:.9;border-radius:12% 12% 26% 26%;background:linear-gradient(var(--green),var(--green-dark));box-shadow:var(--shadow)}
+.mug::before{content:"";position:absolute;right:-26%;top:22%;width:36%;height:44%;border:7px solid var(--green-dark);border-left:none;border-radius:0 50% 50% 0}
+.mug::after{content:"";position:absolute;left:9%;right:9%;top:6%;height:15%;border-radius:50%;background:#b07a4f}
+.steam{position:absolute;right:15%;bottom:44%;width:4.5%;height:13%;border-radius:999px;background:rgba(20,53,39,.16);animation:steam 3s ease-in-out infinite}
+.steam.t2{right:23%;animation-delay:1.3s}
+@keyframes steam{0%{transform:translateY(10px) scaleY(.6);opacity:0}40%{opacity:1}100%{transform:translateY(-26px) scaleY(1.1);opacity:0}}
+.oj{position:absolute;left:10%;bottom:8%;width:17%;height:30%;border-radius:4px 4px 14px 14px;background:linear-gradient(rgba(255,255,255,.55) 0 14%,#f5a524 14% 100%);box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),var(--shadow)}
+.oj::before{content:"";position:absolute;left:58%;top:-26%;width:9%;height:48%;background:var(--tomato);border-radius:3px;transform:rotate(14deg)}
+
+/* Strip */
+.strip{background:var(--green-dark);color:var(--cream)}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:20px 22px;font-weight:700}
+.strip span{display:block}
+.strip b{color:var(--mustard)}
+
+/* Sections */
+section{padding:84px 0}
+.sec-head{max-width:640px;margin-bottom:40px}
+.sec-head .tag{color:var(--tomato);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+.sec-head h2{font-size:clamp(32px,5vw,50px);margin:8px 0 12px}
+.sec-head p{color:var(--muted);font-size:17px}
+
+/* Menu */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--paper);border-radius:var(--radius);padding:28px 26px;box-shadow:var(--shadow);border:2px solid rgba(20,53,39,.08);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(20,53,39,.17)}
+.card .ico{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:rgba(231,167,42,.25);margin-bottom:16px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15.5px}
+.card ul{list-style:none;margin-top:12px}
+.card li{padding:7px 0;border-top:1px dashed rgba(20,53,39,.18);font-weight:500}
+.card li:first-child{border-top:none}
+.menu-note{margin-top:22px;font-size:14px;color:var(--muted)}
+
+/* Fresh */
+.fresh{background:var(--green);color:var(--cream);position:relative;overflow:hidden}
+.fresh::after{content:"";position:absolute;left:-140px;bottom:-140px;width:380px;height:380px;border-radius:50%;background:rgba(231,167,42,.16)}
+.fresh .wrap{position:relative;z-index:1}
+.fresh .sec-head h2{color:var(--cream)}
+.fresh .sec-head .tag{color:var(--mustard)}
+.fresh .sec-head p{color:rgba(251,244,228,.85)}
+.fresh-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.fresh-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:var(--radius);padding:24px}
+.fresh-item b{display:block;font-family:'Alfa Slab One',serif;font-weight:400;font-size:20px;margin-bottom:6px;color:var(--white)}
+.mentions{margin-top:30px;background:var(--cream);color:var(--ink);border-radius:var(--radius);padding:26px}
+.mentions .stars{color:var(--mustard);letter-spacing:2px;font-size:20px}
+.mentions h3{font-size:22px;margin:4px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{background:var(--paper);border:2px solid rgba(20,53,39,.12);border-radius:999px;padding:8px 14px;font-weight:500;font-size:15px}
+
+/* Catering */
+.cater{display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;background:var(--paper);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow);border:2px dashed rgba(20,53,39,.2)}
+.cater h2{font-size:clamp(28px,4vw,40px);margin-bottom:10px}
+.cater p{color:var(--muted)}
+.cater .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+
+/* Visit */
+.visit-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:22px;align-items:stretch}
+.hours{background:var(--paper);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.hours h3{font-size:24px;margin-bottom:14px}
+.row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid rgba(20,53,39,.09);font-weight:500}
+.row:last-of-type{border-bottom:none}
+.row.closed span:last-child{color:var(--muted)}
+.today{background:rgba(231,167,42,.25);border-radius:12px;padding:12px 10px;margin:0 -10px}
+.addr{margin-top:22px;padding-top:20px;border-top:2px dashed rgba(20,53,39,.14)}
+.addr p{margin-bottom:6px}
+.addr .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.extras{margin-top:16px;font-size:14.5px;color:var(--muted)}
+.map{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);min-height:380px;background:rgba(231,167,42,.2)}
+.map iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+
+/* Footer */
+footer{background:var(--green-dark);color:rgba(251,244,228,.8);padding:40px 0 110px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}
+footer strong{color:var(--mustard);font-family:'Alfa Slab One',serif;font-weight:400;font-size:18px;display:block;margin-bottom:6px}
+footer a{color:var(--mustard)}
+
+.callbar{display:none;position:fixed;left:12px;right:12px;bottom:12px;z-index:55;gap:10px}
+.callbar a{flex:1;justify-content:center;padding:16px 10px}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .art{max-width:300px;margin:10px auto 0}
+  .menu-grid{grid-template-columns:1fr 1fr}
+  .fresh-grid{grid-template-columns:1fr 1fr}
+  .visit-grid,.cater{grid-template-columns:1fr}
+  .cater .btns{justify-content:flex-start}
+  .nav-links{display:none}
+}
+@media (max-width:600px){
+  .nav{padding-right:90px}
+  .hero{padding:72px 0 60px}
+  .menu-grid,.fresh-grid{grid-template-columns:1fr}
+  section{padding:64px 0}
+  .strip .wrap{flex-direction:column;gap:8px}
+  .callbar{display:flex}
+  .hero-ctas .btn-ghost{display:none}
+  .cater{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.steam{animation:none}}
+</style>
+</head>
+<body>
+
+<div class="demo">Demo</div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top" aria-label="Tommy's Tuck Inn home">
+      <span class="logo-mark" aria-hidden="true">T</span>
+      <span class="logo-text">Tommy's Tuck Inn</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#menu">Menu</a>
+      <a href="#fresh">Why us</a>
+      <a href="#visit">Visit</a>
+      <a href="tel:+442085219128">020 8521 9128</a>
+    </nav>
+  </div>
+</header>
+<div class="awning" aria-hidden="true"></div>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="reveal">
+        <span class="kicker">Forest Road · Walthamstow E17</span>
+        <h1>Tuck in to a <span>proper breakfast.</span></h1>
+        <p class="lead">A traditional Walthamstow café with a modern twist. Big plates cooked to order with free-range eggs, proper bacon, fresh bread and homemade sausages. Eat in, take away or get it delivered.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-green" href="tel:+442085219128">📞 Call 020 8521 9128</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <div class="art reveal" aria-hidden="true">
+        <div class="disc"></div>
+        <div class="roll">
+          <div class="bun-bot"></div>
+          <div class="bacon"></div>
+          <div class="bun-top"><i></i><i></i><i></i></div>
+        </div>
+        <div class="oj"></div>
+        <div class="steam"></div><div class="steam t2"></div>
+        <div class="mug"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap">
+      <span>⭐ <b>4.7</b> from 265 Google reviews</span>
+      <span>🕡 Open <b>6:30am–3:30pm</b>, Monday to Saturday</span>
+      <span>🍽️ Eat in · Takeaway · Delivery · Catering</span>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">On the menu</span>
+        <h2>Café classics, cooked fresh</h2>
+        <p>Everything made to order with good ingredients, and portions that keep you going all day.</p>
+      </div>
+      <div class="menu-grid">
+        <article class="card reveal">
+          <div class="ico">🍳</div>
+          <h3>Breakfasts</h3>
+          <p>The full fry-up, done properly.</p>
+          <ul><li>Full English breakfast</li><li>Free-range eggs, your way</li><li>Our homemade sausages</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🥓</div>
+          <h3>Rolls & sandwiches</h3>
+          <p>Perfect on the way to work.</p>
+          <ul><li>Bacon rolls to take away</li><li>Sausage sandwiches</li><li>Made on fresh bread</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🍽️</div>
+          <h3>Lunch plates</h3>
+          <p>Hearty café favourites for a proper lunch.</p>
+          <ul><li>Classic café plates</li><li>Cooked to order</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🥗</div>
+          <h3>Veggie & vegan</h3>
+          <p>Lots of choice for a full meat-free breakfast or lunch.</p>
+          <ul><li>Vegetarian options</li><li>Vegan options</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🧒</div>
+          <h3>For the kids</h3>
+          <p>Smaller plates for smaller appetites.</p>
+          <ul><li>Kids' menu</li></ul>
+        </article>
+        <article class="card reveal">
+          <div class="ico">🍊</div>
+          <h3>Drinks</h3>
+          <p>From a good cuppa to something fresh.</p>
+          <ul><li>Coffee & a big tea selection</li><li>House-made fruit smoothies</li><li>Freshly squeezed orange juice</li></ul>
+        </article>
+      </div>
+      <p class="menu-note reveal">This is a demo: the full menu, photos and prices go here.</p>
+    </div>
+  </section>
+
+  <section id="fresh" class="fresh">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">Why locals love it</span>
+        <h2>Don't judge it by the outside</h2>
+        <p>Step in and you'll find warm service, fresh ingredients and plates piled high.</p>
+      </div>
+      <div class="fresh-grid">
+        <div class="fresh-item reveal"><b>Locally sourced</b>Free-range eggs, proper bacon and fresh bread.</div>
+        <div class="fresh-item reveal"><b>Made to order</b>Cooked fresh when you order, never sitting around.</div>
+        <div class="fresh-item reveal"><b>Huge portions</b>Big plates at fair prices.</div>
+        <div class="fresh-item reveal"><b>Everyone welcome</b>Families, kids and dogs, inside and out.</div>
+      </div>
+      <div class="mentions reveal">
+        <div class="stars">★★★★★</div>
+        <h3>4.7 stars from 265 Google reviews</h3>
+        <div class="chips">
+          <span>Homemade sausages</span><span>Huge portions</span><span>Great coffee</span><span>Fresh orange juice</span><span>Warm, friendly service</span><span>Bacon rolls</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="cater reveal">
+        <div>
+          <span style="display:block;color:var(--tomato);font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px;margin-bottom:6px">Catering</span>
+          <h2>Feeding a team or a party?</h2>
+          <p>We do catering too. Give us a call and tell us what you need.</p>
+        </div>
+        <div class="btns">
+          <a class="btn btn-green" href="tel:+442085219128">📞 Ask about catering</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="tag">Come and see us</span>
+        <h2>Find Tommy's Tuck Inn</h2>
+        <p>On Forest Road in Walthamstow, E17.</p>
+      </div>
+      <div class="visit-grid">
+        <div class="hours reveal">
+          <h3>Opening hours</h3>
+          <div class="row" data-day="1"><span>Monday</span><span>6:30am – 3:30pm</span></div>
+          <div class="row" data-day="2"><span>Tuesday</span><span>6:30am – 3:30pm</span></div>
+          <div class="row" data-day="3"><span>Wednesday</span><span>6:30am – 3:30pm</span></div>
+          <div class="row" data-day="4"><span>Thursday</span><span>6:30am – 3:30pm</span></div>
+          <div class="row" data-day="5"><span>Friday</span><span>6:30am – 3:30pm</span></div>
+          <div class="row" data-day="6"><span>Saturday</span><span>6:30am – 3:30pm</span></div>
+          <div class="row closed" data-day="0"><span>Sunday</span><span>Closed</span></div>
+          <div class="addr">
+            <p><strong>422 Forest Road</strong><br>London E17 5JE</p>
+            <p>📞 <a href="tel:+442085219128">020 8521 9128</a></p>
+            <div class="btns">
+              <a class="btn btn-green" href="tel:+442085219128">Call us</a>
+              <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Tommy%27s+Tuck+Inn+Cafe+422+Forest+Road+London+E17+5JE" target="_blank" rel="noopener">Directions</a>
+            </div>
+            <p class="extras">♿ Wheelchair accessible · 🐶 Dogs welcome · 💳 Cards & contactless · 🚗 Street parking nearby</p>
+          </div>
+        </div>
+        <div class="map reveal">
+          <iframe title="Map: Tommy's Tuck Inn, 422 Forest Road" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=422+Forest+Road,+London+E17+5JE&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Tommy's Tuck Inn</strong>422 Forest Road, London E17 5JE · 020 8521 9128</div>
+    <div>Demo website made by <a href="https://fork-and-pixel.netlify.app" target="_blank" rel="noopener">Fork & Pixel</a></div>
+  </div>
+</footer>
+
+<div class="callbar">
+  <a class="btn btn-green" href="tel:+442085219128">📞 Call now</a>
+  <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Tommy%27s+Tuck+Inn+Cafe+422+Forest+Road+London+E17+5JE" target="_blank" rel="noopener">📍 Directions</a>
+</div>
+
+<script>
+(function(){
+  var d=new Date().getDay();
+  var r=document.querySelector('.row[data-day="'+d+'"]');
+  if(r) r.classList.add('today');
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+  },{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+</body>
+</html>
